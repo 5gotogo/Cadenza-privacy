@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadenza | Apple Review Support</title>
+    <style>
+        :root {
+            --bg: #fff7f8;
+            --panel: #ffffff;
+            --ink: #15171d;
+            --muted: #666873;
+            --brand: #ff6068;
+            --brand-deep: #df424e;
+            --brand-soft: #ffe4e6;
+            --line: rgba(255, 96, 104, 0.18);
+            --shadow: 0 16px 38px rgba(223, 66, 78, 0.10);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "SF Pro Display", "SF Pro Text", "Segoe UI", Arial, sans-serif;
+            line-height: 1.68;
+            color: var(--ink);
+            background:
+                linear-gradient(180deg, rgba(255, 96, 104, 0.10) 0, rgba(255, 247, 248, 0) 320px),
+                linear-gradient(180deg, #fffafa 0%, var(--bg) 100%);
+        }
+
+        .container {
+            width: min(1020px, calc(100% - 28px));
+            margin: 0 auto;
+            padding: 24px 0 42px;
+        }
+
+        .hero {
+            padding: 30px;
+            border-radius: 8px;
+            background: var(--brand);
+            color: white;
+            box-shadow: 0 22px 48px rgba(255, 96, 104, 0.20);
+        }
+
+        .hero a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            color: white;
+            text-decoration: none;
+            padding: 9px 12px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.18);
+            font-weight: 700;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.3rem, 4vw, 3.5rem);
+            line-height: 1;
+            letter-spacing: 0;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            max-width: 50rem;
+            font-size: 1.08rem;
+            opacity: 0.95;
+        }
+
+        .grid {
+            display: grid;
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 26px;
+            box-shadow: var(--shadow);
+        }
+
+        .card h2 {
+            font-size: 1.62rem;
+            margin-bottom: 14px;
+        }
+
+        .card h3 {
+            font-size: 1.12rem;
+            margin: 20px 0 8px;
+        }
+
+        .card p {
+            color: var(--muted);
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .meta-item {
+            padding: 15px;
+            border-radius: 8px;
+            background: #fafafa;
+            border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+
+        .meta-item strong {
+            display: block;
+            color: var(--brand-deep);
+            margin-bottom: 6px;
+            font-size: 0.86rem;
+            letter-spacing: 0;
+            text-transform: uppercase;
+        }
+
+        .feature-list,
+        .support-list,
+        .subscription-list {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .feature-list li,
+        .support-list li,
+        .subscription-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 96, 104, 0.12);
+            color: var(--muted);
+        }
+
+        .feature-list li:last-child,
+        .support-list li:last-child,
+        .subscription-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list li::before {
+            content: "";
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--brand);
+            margin-right: 10px;
+            transform: translateY(-1px);
+        }
+
+        .workflow {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .workflow-step {
+            padding: 18px;
+            border-radius: 8px;
+            background: var(--brand-soft);
+            border: 1px solid rgba(255, 96, 104, 0.16);
+        }
+
+        .workflow-step strong {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--ink);
+        }
+
+        .note-box,
+        .privacy-box,
+        .purchase-box {
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 18px;
+        }
+
+        .note-box {
+            background: #fff8e6;
+            border: 1px solid #f9dfa7;
+        }
+
+        .privacy-box,
+        .purchase-box {
+            background: #fff2f3;
+            border: 1px solid rgba(255, 96, 104, 0.18);
+        }
+
+        .note-box h3 {
+            color: #996300;
+            margin: 0 0 8px;
+        }
+
+        .privacy-box h3,
+        .purchase-box h3 {
+            color: var(--brand-deep);
+            margin: 0 0 8px;
+        }
+
+        .contact {
+            margin-top: 16px;
+            padding: 18px;
+            border-radius: 8px;
+            background: #fafafa;
+            border: 1px solid rgba(148, 163, 184, 0.16);
+        }
+
+        a.inline-link {
+            color: var(--brand-deep);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        @media (max-width: 820px) {
+            .meta-grid,
+            .workflow {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: min(100% - 18px, 1020px);
+            }
+
+            .hero,
+            .card {
+                padding: 22px;
+            }
+
+            .meta-grid,
+            .workflow {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <a href="index.html">&larr; Back to Home</a>
+            <h1>Cadenza</h1>
+            <p>Apple review support page for the current version of Cadenza, an iPhone music practice app with metronome, chromatic tuner, setlists, practice session tracking, and an optional Cadenza Pro subscription.</p>
+        </header>
+
+        <div class="grid">
+            <section class="card">
+                <h2>App Overview</h2>
+                <p>Cadenza is a music practice utility for iPhone. It helps musicians keep time, tune instruments, organize rehearsal material, and track practice sessions in one focused mobile workflow. The app is designed for practical music practice rather than gaming, gambling, social networking, or public user-generated content.</p>
+
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        <strong>Category</strong>
+                        Music / Utilities
+                    </div>
+                    <div class="meta-item">
+                        <strong>Platform</strong>
+                        iOS (iPhone)
+                    </div>
+                    <div class="meta-item">
+                        <strong>Users</strong>
+                        Musicians, students, teachers, rehearsal groups, and performers
+                    </div>
+                    <div class="meta-item">
+                        <strong>Version</strong>
+                        1.0.0
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Main Features</h2>
+                <ul class="feature-list">
+                    <li><strong>Full-Featured Metronome:</strong> tempo ramp, tap tempo, and practice-focused tempo controls.</li>
+                    <li><strong>Precision Chromatic Tuner:</strong> microphone-based pitch detection and drone playback for accurate tuning.</li>
+                    <li><strong>Unlimited Setlists:</strong> rehearsal-ready organization for songs and practice material.</li>
+                    <li><strong>Practice Session Tracking:</strong> automatic logging and history for reviewing practice consistency.</li>
+                    <li><strong>Cadenza Pro:</strong> optional subscription that unlocks the complete feature set.</li>
+                    <li><strong>Restore Purchase:</strong> subscription restoration is handled through Apple's in-app purchase system.</li>
+                </ul>
+            </section>
+
+            <section class="card">
+                <h2>Core User Flow</h2>
+                <div class="workflow">
+                    <div class="workflow-step">
+                        <strong>Step 1: Choose a practice tool</strong>
+                        Users open the metronome, tuner, setlist, or practice history area based on the session.
+                    </div>
+                    <div class="workflow-step">
+                        <strong>Step 2: Practice and adjust</strong>
+                        Users set tempo, tap tempo, tune with microphone input, use drone tones, or access saved setlists.
+                    </div>
+                    <div class="workflow-step">
+                        <strong>Step 3: Track progress</strong>
+                        Users review practice history and can unlock all Pro features through Apple's in-app purchase flow.
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Subscription and In-App Purchase</h2>
+                <div class="purchase-box">
+                    <h3>Cadenza Pro is sold through Apple in-app purchase only.</h3>
+                    <p>The app's subscription screen presents Cadenza Pro with a yearly plan of US$29.99 per year, a monthly plan of US$4.99 per month, and a 3-day free trial offer on the yearly plan as shown in the app UI. Actual localized pricing, trial eligibility, renewal, cancellation, and taxes are controlled by Apple.</p>
+                </div>
+                <ul class="subscription-list">
+                    <li><strong>Yearly:</strong> US$29.99 per year, shown as the best value option with a 3-day free trial.</li>
+                    <li><strong>Monthly:</strong> US$4.99 per month for flexible access.</li>
+                    <li><strong>Purchase handling:</strong> all payment, subscription status, restore purchase, cancellation, and renewal handling uses Apple's App Store infrastructure.</li>
+                    <li><strong>No external payment:</strong> this support site does not sell subscriptions or link users to an external payment method.</li>
+                </ul>
+            </section>
+
+            <section class="card">
+                <h2>Privacy and Data Handling</h2>
+                <div class="privacy-box">
+                    <h3>Practice data is intended for the user's device and app workflow.</h3>
+                    <p>Cadenza may store setlists, tempo settings, tuner preferences, practice sessions, and app configuration locally. The tuner uses microphone input for on-device pitch detection while tuner features are active. The app does not use public profiles, social feeds, or user-generated community content.</p>
+                </div>
+                <p>For full policy language, see the <a class="inline-link" href="privacy-policy.html">Privacy Policy</a> page.</p>
+            </section>
+
+            <section class="card">
+                <h2>Review Notes</h2>
+                <div class="note-box">
+                    <h3>Relevant App Review information</h3>
+                    <p>Cadenza is a straightforward music practice utility. It does not center on real-money gaming, gambling, social discovery, public posting, or user-generated community content. Cadenza Pro is an optional subscription for digital app functionality and is purchased only through Apple's in-app purchase system.</p>
+                </div>
+                <h3>Technical notes</h3>
+                <ul class="feature-list">
+                    <li>Native iPhone interface for metronome, tuner, setlists, and practice history.</li>
+                    <li>Microphone access is used for tuner pitch detection when the tuner is active.</li>
+                    <li>Practice records, setlists, tempo settings, and preferences may be stored locally on the device.</li>
+                    <li>Subscription restore and purchase state are handled through Apple's StoreKit / App Store infrastructure.</li>
+                </ul>
+            </section>
+
+            <section class="card">
+                <h2>Support Contact</h2>
+                <p>If the App Review team needs additional information, reproduction steps, or clarification, please contact the developer directly.</p>
+                <div class="contact">
+                    <ul class="support-list">
+                        <li><strong>Developer:</strong> JiaBao Dai</li>
+                        <li><strong>Email:</strong> <a class="inline-link" href="mailto:298030287@qq.com">298030287@qq.com</a></li>
+                        <li><strong>Response time:</strong> Usually within 24 business hours</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </div>
+</body>
+</html>
